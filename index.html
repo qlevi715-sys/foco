@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foco con cuerdita</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.5s;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .lamp {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* foco */
+    .bulb {
+      width: 120px;
+      height: 120px;
+      background-color: #333;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #000;
+      transition: background-color 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    /* 🔩 parte inferior del foco (la base negra) */
+    .bulb::after {
+      content: "";
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 25px;
+      background-color: #555;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* luz encendida */
+    .on {
+      background-color: #fff86b;
+      box-shadow: 0 0 120px 50px #fff86b;
+    }
+
+    /* cuerda debajo de la base del foco */
+    .rope {
+      width: 4px;
+      height: 140px;
+      background-color: #bbb;
+      position: relative;
+      cursor: grab;
+      transition: transform 0.3s ease;
+      margin-top: 10px;
+    }
+
+    /* bolita al final de la cuerda */
+    .rope::after {
+      content: "";
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      background-color: #999;
+      border-radius: 50%;
+    }
+
+    /* animación de jalar cuerda */
+    .pull {
+      animation: pullDown 0.4s ease;
+    }
+
+    @keyframes pullDown {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(40px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lamp">
+    <div class="bulb" id="bulb"></div>
+    <div class="rope" id="rope"></div>
+  </div>
+
+  <script>
+    const bulb = document.getElementById("bulb");
+    const rope = document.getElementById("rope");
+    let isOn = false;
+
+    rope.addEventListener("click", () => {
+      rope.classList.add("pull");
+
+      // encender/apagar foco
+      isOn = !isOn;
+      bulb.classList.toggle("on", isOn);
+      document.body.style.backgroundColor = isOn ? "#fffde7" : "#1a1a1a";
+
+      setTimeout(() => {
+        rope.classList.remove("pull");
+      }, 400);
+    });
+  </script>
+</body>
+</html>
